@@ -1,0 +1,4 @@
+DeepOS USB Kernel v0.3 experimental — fontes, não binários.
+Base: GA36 Display Fix v0.1, Linux 6.18.56, patches JD9366 intactos.
+Envie o conteúdo da pasta para um repositório GitHub e execute Actions > DeepOS USB Kernel v0.3 > Run workflow. O build verifica as opções USB e o símbolo JD9366. Baixe o artifact, faça backup do zImage e DTB atuais e substitua ambos no cartão experimental. DTB volta ao OTG original, sem alterar reguladores. Não altere bootloader.
+O gadget serial legado foi desativado para liberar o UDC. A conexão USB não aparecerá automaticamente: é necessário configurar um gadget ConfigFS com privilégios root após o boot. O console serial USB antigo deixa de funcionar; o console de tela permanece. MTP requer servidor em userspace. Não exporte /roms montado. Não há garantia de comunicação física. Restaure ambos os arquivos originais se falhar. Compile e teste antes de distribuir.
