@@ -1,0 +1,24 @@
+name: DeepOS USB Kernel v0.3
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build kernel and DTB
+        run: chmod +x build.sh scripts/*.sh && ./build.sh kernel
+      - name: Verify outputs
+        run: |
+          test -s out/kernel/zImage
+          test -s out/kernel/sun8i-a33-gameconsole-r36s-ga36.dtb
+          grep -q jd9366_probe out/build/linux/System.map
+          cd out/kernel && sha256sum zImage *.dtb > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DeepOS-USB-Kernel-v0.3
+          path: out/kernel/
